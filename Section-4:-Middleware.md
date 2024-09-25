@@ -78,34 +78,35 @@ app.UseMyCustomMiddleware(); // Use the extension method`
 1. Registration: You register MyCustomMiddleware as a transient service so that ASP.NET Core can create instances of it when needed.
 2. Pipeline Integration: The app.UseMyCustomMiddleware() extension method seamlessly adds your middleware to the pipeline.
 
-The Ideal Order of Middleware Pipeline
+## The Ideal Order of Middleware Pipeline
 1. **Exception/Error Handling:**
 o Purpose: Catches and handles exceptions that occur anywhere in the pipeline.
 o Examples: UseExceptionHandler, UseDeveloperExceptionPage (for development
 environments).
 2. **HTTPS Redirection:**
-o Purpose: Redirects HTTP requests to HTTPS for security.
-o Example: UseHttpsRedirection.
+* Purpose: Redirects HTTP requests to HTTPS for security.
+* Example: UseHttpsRedirection.
 3. **Static Files:**
-o Purpose: Serves static files like images, CSS, and JavaScript directly to the client.
-o Example: UseStaticFiles.
+* Purpose: Serves static files like images, CSS, and JavaScript directly to the client.
+* Example: UseStaticFiles.
 4. **Routing:**
-o Purpose: Matches incoming requests to specific endpoints based on their URLs.
-o Examples: UseRouting, UseEndpoints.
+* Purpose: Matches incoming requests to specific endpoints based on their URLs.
+* Examples: UseRouting, UseEndpoints.
 5. **CORS (Cross-Origin Resource Sharing):**
-o Purpose: Enables secure cross-origin requests from different domains.
-o Example: UseCors.
+* Purpose: Enables secure cross-origin requests from different domains.
+* Example: UseCors.
 6. **Authentication:**
-o Purpose: Verifies user identities and establishes a user principal.
-o Example: UseAuthentication.
+* Purpose: Verifies user identities and establishes a user principal.
+* Example: UseAuthentication.
 7. **Authorization:**
-o Purpose: Determines whether a user is allowed to access a particular resource or perform a certain action.
-o Example: UseAuthorization.
+* Purpose: Determines whether a user is allowed to access a particular resource or perform a certain action.
+* Example: UseAuthorization.
 8. **Custom Middleware:**
-o Purpose: Your application-specific middleware components to handle tasks like logging, feature flags, etc.
-Reasoning Behind the Order
-• Early Exception Handling: Catching exceptions early prevents them from propagating and causing further issues down the pipeline.• Security First: HTTPS redirection, authentication, and authorization are essential for securing your application.
-• Performance Optimization: Static files, response caching, and compression are placed early to optimize the response generation process.
-• Routing as a Foundation: Routing determines how requests are handled by your application's core logic.
-• CORS for Flexibility: CORS allows your application to be consumed by a wider range of clients.
-• Custom Middleware: Your custom middleware can be placed strategically within the pipeline to apply logic at the appropriate stage.
+* Purpose: Your application-specific middleware components to handle tasks like logging, feature flags, etc.
+
+## Reasoning Behind the Order
+* Early Exception Handling: Catching exceptions early prevents them from propagating and causing further issues down the pipeline.• Security First: HTTPS redirection, authentication, and authorization are essential for securing your application.
+* Performance Optimization: Static files, response caching, and compression are placed early to optimize the response generation process.
+* Routing as a Foundation: Routing determines how requests are handled by your application's core logic.
+* CORS for Flexibility: CORS allows your application to be consumed by a wider range of clients.
+* Custom Middleware: Your custom middleware can be placed strategically within the pipeline to apply logic at the appropriate stage.
