@@ -86,35 +86,26 @@ environments).
 2. **HTTPS Redirection:**
 o Purpose: Redirects HTTP requests to HTTPS for security.
 o Example: UseHttpsRedirection.
-3. Static Files:
+3. **Static Files:**
 o Purpose: Serves static files like images, CSS, and JavaScript directly to the client.
 o Example: UseStaticFiles.
-4. Routing:
+4. **Routing:**
 o Purpose: Matches incoming requests to specific endpoints based on their URLs.
 o Examples: UseRouting, UseEndpoints.
-5. CORS (Cross-Origin Resource Sharing):
+5. **CORS (Cross-Origin Resource Sharing):**
 o Purpose: Enables secure cross-origin requests from different domains.
 o Example: UseCors.
-6. Authentication:
+6. **Authentication:**
 o Purpose: Verifies user identities and establishes a user principal.
 o Example: UseAuthentication.
-7. Authorization:
-o Purpose: Determines whether a user is allowed to access a particular resource or
-perform a certain action.
+7. **Authorization:**
+o Purpose: Determines whether a user is allowed to access a particular resource or perform a certain action.
 o Example: UseAuthorization.
-8. Custom Middleware:
-o Purpose: Your application-specific middleware components to handle tasks like
-logging, feature flags, etc.
+8. **Custom Middleware:**
+o Purpose: Your application-specific middleware components to handle tasks like logging, feature flags, etc.
 Reasoning Behind the Order
-• Early Exception Handling: Catching exceptions early prevents them from propagating and
-causing further issues down the pipeline.• Security First: HTTPS redirection, authentication, and authorization are essential for securing
-your application.
-• Performance Optimization: Static files, response caching, and compression are placed early
-to optimize the response generation process.
-• Routing as a Foundation: Routing determines how requests are handled by your
-application's core logic.
-• CORS for Flexibility: CORS allows your application to be consumed by a wider range of
-clients.
-• Custom Middleware: Your custom middleware can be placed strategically within the
-pipeline to apply logic at the appropriate stage.
-Flexibility and Excepti
+• Early Exception Handling: Catching exceptions early prevents them from propagating and causing further issues down the pipeline.• Security First: HTTPS redirection, authentication, and authorization are essential for securing your application.
+• Performance Optimization: Static files, response caching, and compression are placed early to optimize the response generation process.
+• Routing as a Foundation: Routing determines how requests are handled by your application's core logic.
+• CORS for Flexibility: CORS allows your application to be consumed by a wider range of clients.
+• Custom Middleware: Your custom middleware can be placed strategically within the pipeline to apply logic at the appropriate stage.
