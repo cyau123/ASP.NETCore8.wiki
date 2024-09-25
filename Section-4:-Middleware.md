@@ -130,3 +130,23 @@ app.UseEndpoints(endpoints =>
 });
 
 ```
+
+## UseWhen()
+UseWhen() is a powerful extension method in ASP.NET Core's IApplicationBuilder interface. It allows you to conditionally add middleware to your request pipeline based on a predicate (a condition).
+This means you can create dynamic pipelines where specific middleware components are executed only when certain conditions are met.
+
+```
+app.UseWhen(
+   context => context.Request.Query.ContainsKey("username"),
+   app => {
+      app.Use(async (context, next) =>
+            {
+               await context.Response.WriteAsync("Hello from Middleware branch");
+               await next();
+            });
+   });
+app.Run(async context =>
+  {
+     await context.Response.WriteAsync("Hello from middleware at main chain");
+  });
+```
