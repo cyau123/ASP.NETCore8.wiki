@@ -110,3 +110,23 @@ environments).
 * Routing as a Foundation: Routing determines how requests are handled by your application's core logic.
 * CORS for Flexibility: CORS allows your application to be consumed by a wider range of clients.
 * Custom Middleware: Your custom middleware can be placed strategically within the pipeline to apply logic at the appropriate stage.
+
+## Example (Program.cs or Startup.cs):
+```
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();// ... your custom middleware ...
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllers(); // Or MapRazorPages(), MapGet(), etc.
+});
+
+```
