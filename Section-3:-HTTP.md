@@ -59,3 +59,8 @@ app.Run(async (HttpContext context) => {
 }
 );
 ```
+
+Note!!!
+
+Query is a Dictionary<string, StringValues>
+so for example, need to use string id = context.Request.Query["id"][0]
