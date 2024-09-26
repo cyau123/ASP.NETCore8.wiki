@@ -12,13 +12,12 @@
 ## Map* Methods: Creating Endpoints
 ASP.NET Core provides a family of Map* extension methods on the IEndpointRouteBuilder interface
 that simplify endpoint creation:
-• MapGet: Creates an endpoint that only handles GET requests.
-• MapPost: Creates an endpoint that only handles POST requests.
-• MapPut, MapDelete: Create endpoints for PUT and DELETE requests, respectively.
-• MapMethods: Creates an endpoint that handles multiple HTTP methods.
-• MapControllerRoute, MapAreaControllerRoute: Used for configuring MVC/Razor Pages
-controllers.
-• MapFallbackToFile: Used to specify a default file to serve when no other endpoint matches.
+* MapGet: Creates an endpoint that only handles GET requests.
+* MapPost: Creates an endpoint that only handles POST requests.
+* MapPut, MapDelete: Create endpoints for PUT and DELETE requests, respectively.
+* MapMethods: Creates an endpoint that handles multiple HTTP methods.
+* MapControllerRoute, MapAreaControllerRoute: Used for configuring MVC/Razor Pages controllers.
+* MapFallbackToFile: Used to specify a default file to serve when no other endpoint matches.
 
 ```
 //enable routing
@@ -43,9 +42,9 @@ app.Run(async context => {
 **analyze incoming requests** and match them against your defined endpoints.
 2. app.UseEndpoints(endpoints => { ... });: This lambda expression configures the endpoints of
 your application:
-o endpoints.MapGet("map1", ...);: **Registers a GET endpoint** that responds to the path
+* endpoints.MapGet("map1", ...);: **Registers a GET endpoint** that responds to the path
 "/map1" with the text "In Map 1".
-o endpoints.MapPost("map2", ...);: Registers a POST endpoint for the path "/map2",
+* endpoints.MapPost("map2", ...);: Registers a POST endpoint for the path "/map2",
 responding with "In Map 2".
 3. app.Run(async context => { ... });: This is a f**allback terminal middleware**. If no other
 endpoint matches the request (e.g., if you visit "/map3"), it will execute this code, writing
@@ -105,10 +104,10 @@ requests. These values can then be used within your endpoint handlers to customi
 perform specific actions.
 Types of Route Parameters
 1. Required Parameters:
-o Syntax: Enclosed in curly braces {}.
-o Behavior: Must be provided in the URL for the route to match. If not present, the
+* Syntax: Enclosed in curly braces {}.
+* Behavior: Must be provided in the URL for the route to match. If not present, the
 request won't match this endpoint.
-o Example: /products/{id} (The id parameter is required).
+* Example: /products/{id} (The id parameter is required).
 
 ```
 app.UseEndpoints(endpoints =>
@@ -122,16 +121,13 @@ await context.Response.WriteAsync($"In files - {fileName} - {extension}");
 });
 ```
 2. Optional Parameters:
-o Syntax: Enclosed in curly braces {} and followed by a question mark ?.
-o Behavior: Can be omitted from the URL. If not present, the parameter's value will be
-null.
-o Example: /products/details/{id?} (The id parameter is optional).
+* Syntax: Enclosed in curly braces {} and followed by a question mark ?.
+* Behavior: Can be omitted from the URL. If not present, the parameter's value will be null.
+* Example: /products/details/{id?} (The id parameter is optional).
 3. Parameters with Default Values:
-o Syntax: Enclosed in curly braces {}, followed by an equals sign =, and then the
-default value.
-o Behavior: If not provided in the URL, the parameter will take the specified default
-value.
-o Example: /employee/profile/{EmployeeName=harsha} (The EmployeeName
+* Syntax: Enclosed in curly braces {}, followed by an equals sign =, and then the default value.
+* Behavior: If not provided in the URL, the parameter will take the specified default value.
+* Example: /employee/profile/{EmployeeName=harsha} (The EmployeeName
 parameter defaults to "harsha").
 
 ## Route Constraints
@@ -141,16 +137,16 @@ accept, helping you filter out invalid requests before they reach your endpoint 
 
 ### Common Route Constraints
 ASP.NET Core provides a variety of built-in route constraints:
-• int: Requires the parameter value to be an integer.
-• bool: Requires the parameter value to be a boolean (true or false).
-• datetime: Requires the parameter value to be a valid date and time string.
-• decimal, double, float, long: Require the parameter value to be of the specified numeric
+* int: Requires the parameter value to be an integer.
+* bool: Requires the parameter value to be a boolean (true or false).
+* datetime: Requires the parameter value to be a valid date and time string.
+* decimal, double, float, long: Require the parameter value to be of the specified numeric
 type.
-• guid: Requires the parameter value to be a valid GUID (Globally Unique Identifier).
-• alpha: Requires the parameter value to consist only of alphabetic characters (a-z, A-Z).
-• regex: Requires the parameter value to match a regular expression pattern.
-• length: Requires the parameter value to have a specific length or within a specified range.
-• min, max, range: Require the parameter value to be greater than or equal to the minimum
+* guid: Requires the parameter value to be a valid GUID (Globally Unique Identifier).
+* alpha: Requires the parameter value to consist only of alphabetic characters (a-z, A-Z).
+* regex: Requires the parameter value to match a regular expression pattern.
+* length: Requires the parameter value to have a specific length or within a specified range.
+* min, max, range: Require the parameter value to be greater than or equal to the minimum
 (min), less than or equal to the maximum (max), or within a specific range (range).
 
 ```
@@ -167,41 +163,40 @@ endpoints.Map("products/details/{id:int:range(1,1000)?}", async context => {
 
 ## Endpoint Selection Algorithm
 1. Precedence:
-o Explicit Matches: Endpoints defined with more specific patterns (e.g.,
+* Explicit Matches: Endpoints defined with more specific patterns (e.g.,
 /products/{id}) take precedence over those with broader patterns (e.g., /products).
-o Order of Registration: If multiple endpoints with equally specific patterns could
+* Order of Registration: If multiple endpoints with equally specific patterns could
 match, the endpoint that was registered first wins.
 2. HTTP Method:
-o Exact Match: If the request method (GET, POST, etc.) exactly matches the method
+* Exact Match: If the request method (GET, POST, etc.) exactly matches the method
 specified for an endpoint, that endpoint is preferred.
 3. Route Constraints:
-o More Specific Constraints: Endpoints with more restrictive route constraints (e.g.,
+* More Specific Constraints: Endpoints with more restrictive route constraints (e.g.,
 id:int:range(1,100) vs. id:int) are favored.
 4. Catch-All (Fallback):
-o If no other endpoint matches, and you have a catch-all endpoint (defined using
+* If no other endpoint matches, and you have a catch-all endpoint (defined using
 MapFallback), it will be selected.
 
 ## Static Files in ASP.NET Core
 Static files are the assets that make up the visual presentation and functionality of your web
 application:
-• HTML Files: The structure of your web pages.
-• CSS Stylesheets: The styling and appearance of your content.
-• JavaScript Files: The interactive elements and logic of your application.
-• Images: Visual elements that enhance the user experience.
+* HTML Files: The structure of your web pages.
+* CSS Stylesheets: The styling and appearance of your content.
+* JavaScript Files: The interactive elements and logic of your application.
+* Images: Visual elements that enhance the user experience.
 
 ### WebRoot: The Default Location
 The WebRoot property in ASP.NET Core specifies the default directory from which static files are served. By default, this directory is named "wwwroot" and is located at the root of your project. However, you can customize this location if needed.
 
 ### UseStaticFiles() Middleware: Enabling Static File Serving
-• Basic Usage: Calling **app.UseStaticFiles();** with no arguments will serve static files from the default WebRoot directory.
-• Customization: You can customize the behavior of UseStaticFiles() by passing a
+* Basic Usage: Calling **app.UseStaticFiles();** with no arguments will serve static files from the default WebRoot directory.
+* Customization: You can customize the behavior of UseStaticFiles() by passing a
 StaticFileOptions object:
-o FileProvider: Specify a different file provider (e.g., PhysicalFileProvider) to serve files
+* FileProvider: Specify a different file provider (e.g., PhysicalFileProvider) to serve files
 from a custom location.
-o RequestPath: Configure the base URL path for your static files (e.g., /static).
-o ContentTypeProvider: Customize how content types are determined for different file
-extensions.
-o OnPrepareResponse: Perform additional actions on the response before it's sent to
+* RequestPath: Configure the base URL path for your static files (e.g., /static).
+* ContentTypeProvider: Customize how content types are determined for different file extensions.
+* OnPrepareResponse: Perform additional actions on the response before it's sent to
 the client.
 
 ```
