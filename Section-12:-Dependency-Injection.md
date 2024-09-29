@@ -138,3 +138,49 @@ common).
 o Property Injection: Dependencies are assigned to properties with the [FromServices]
 attribute.
 o Method Injection: Dependencies are passed as method parameters
+
+# Service Scope
+In ASP.NET Core DI, a service scope is a logical boundary that defines the lifetime of services
+registered as Scoped. When a scope is created, the DI container instantiates any scoped services that are required within that scope. These scoped service instances are then shared across all components within that scope, ensuring consistency and avoiding unnecessary object creation.
+How Service Scopes Work in ASP.NET Core
+1.#  Request Scope (Default): In ASP.NET Core web applications, the most common scope is the
+request scope. A new scope is automatically created at the beginning of each HTTP request.
+All scoped services are resolved from this request scope and remain alive throughout the
+entire request-response cycle. Once the request is processed, the scope is disposed, and all
+scoped services within it are also disposed.
+2.#  Explicitly Creating Scopes: You can also create custom scopes manually. This is useful in
+scenarios where you need a scoped lifetime for operations that don't directly correspond to
+an HTTP request (e.g., background tasks, unit testing). You can create a scope using the
+IServiceProvider.CreateScope() method.
+Code
+```
+using (var scope = provider.CreateScope())
+{
+var scopedService = scope.ServiceProvider.GetRequiredService<IScopedService>();
+// Use the scopedService within this scope
+}
+```
+
+Lifetime of Scoped Services
+* Creation: A new instance of a scoped service is created the first time it's requested within a
+scope.
+*  Sharing: Subsequent requests for the same scoped service within the same scope will
+receive the same instance.
+*  Disposal: When the scope is disposed (e.g., at the end of an HTTP request), all scoped
+services within that scope are also disposed.
+Benefits of Service Scopes
+*  State Management: Scoped services are perfect for managing state that needs to persist
+throughout a request but should not leak across different requests.
+*  Efficient Resource Usage: Scopes ensure that you don't create unnecessary instances of
+services, leading to better memory management.
+*  Consistency: Scoped services provide a consistent view of data and state within a single
+request.
+Common Scenarios for Scoped Services
+*  Database Contexts (EF Core): A new database context instance is usually created per
+request to ensure data isolation and avoid concurrency issues.
+*  User-Specific Data: Services holding data specific to the current user (e.g., shopping cart) are
+often scoped to the request.
+*  Logging with Context: If you need to log information with request-specific context, a scoped
+logger is beneficial.
+*  Transactions: If you need to maintain transactional integrity within a request, you can use a
+scoped service to manage the transaction.
